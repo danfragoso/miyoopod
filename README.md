@@ -42,6 +42,18 @@ MiyooPod reads music files from your SD card's Music folder:
 4. Organize your music by artist/album folders for better library organization
 5. Launch MiyooPod - it will automatically scan and index your music library
 
+### Play a folder as a playlist (optional, OnionOS)
+
+If you keep a mix of artists in `/Media/Music/Night Drive/`, you can play them together from **Playlists → Night Drive**. The optional startup script creates `Night Drive.m3u` beside the tracks and leaves your music and tags untouched.
+
+1. Download the raw [MiyooFolders.sh](scripts/MiyooFolders.sh) file and copy it to `/.tmp_update/startup/` on the SD card. Create the `startup` directory if needed.
+2. Restart the handheld and run **Scan Library** in MiyooPod. Repeat this step after adding, moving or removing tracks.
+3. Open **Playlists**, choose a folder name and start the first track. Turn shuffle off to follow the file order.
+
+Each folder gets its own list of MP3, FLAC and OGG files. Subfolders appear separately, so use distinct folder names. Leading numbers sort numerically (`2` before `10`), with filename order for ties.
+
+The script skips existing same-name manual M3U and M3U8 playlists. It updates only lists marked `#MiyooFolders-v1` on line two and removes them when the last track is gone. Remove that line to keep a custom edit. To stop automatic updates, delete the startup script. Existing lists will still work.
+
 ## Supported Formats
 
 MiyooPod supports **MP3**, **FLAC**, and **OGG/Vorbis** audio files.
